@@ -78,9 +78,10 @@ export const useAetheriaStore = create<AetheriaState>((set) => ({
   setHoveredPropertyId: (hoveredPropertyId) => set({ hoveredPropertyId }),
 
   searchQuery: '',
-  setSearchQuery: (searchQuery) => set({ setSearchQuery: searchQuery }),
+  setSearchQuery: (searchQuery) => set({ searchQuery }),
   locationFilter: '',
-  setLocationFilter: (locationFilter) => set({ setLocationFilter: locationFilter }),
+  setLocationFilter: (locationFilter) => set({ locationFilter }),
+
   priceRange: [0, 10000000],
   setPriceRange: (priceRange) => set({ priceRange }),
   minBedrooms: 0,
