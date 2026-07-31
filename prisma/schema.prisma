@@ -1,0 +1,62 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  fullName     String
+  role         Role       @default(BUYER)
+  avatarUrl    String?
+  properties   Property[] @relation("SellerProperties")
+  inquiries    Inquiry[]  @relation("BuyerInquiries")
+  createdAt    DateTime   @default(now())
+}
+
+enum Role {
+  BUYER
+  SELLER
+  AGENT
+  ADMIN
+}
+
+model Property {
+  id          String         @id @default(uuid())
+  title       String
+  description String
+  price       Float
+  location    String
+  bedrooms    Int
+  bathrooms   Int
+  sqft        Int
+  images      String[]       // Array of image URLs
+  modelUrl    String?        // URL for 3D file (.gltf / .glb)
+  status      PropertyStatus @default(AVAILABLE)
+  sellerId    String
+  seller      User           @relation("SellerProperties", fields: [sellerId], references: [id])
+  inquiries   Inquiry[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+enum PropertyStatus {
+  AVAILABLE
+  PENDING
+  SOLD
+}
+
+model Inquiry {
+  id         String   @id @default(uuid())
+  message    String
+  buyerId    String
+  buyer      User     @relation("BuyerInquiries", fields: [buyerId], references: [id])
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id])
+  createdAt  DateTime @default(now())
+}
